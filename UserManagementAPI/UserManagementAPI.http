@@ -1,0 +1,38 @@
+@host = http://localhost:5000
+@token = secret-token-123
+
+### No token -> 401
+GET {{host}}/users
+
+### List users
+GET {{host}}/users
+Authorization: Bearer {{token}}
+
+### Get one user
+GET {{host}}/users/1
+Authorization: Bearer {{token}}
+
+### Create user
+POST {{host}}/users
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "name": "Carol White", "email": "carol@example.com", "age": 41 }
+
+### Invalid user -> 400 validation errors
+POST {{host}}/users
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "name": "", "email": "not-an-email", "age": 500 }
+
+### Update user
+PUT {{host}}/users/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "name": "Alice J.", "email": "alice@example.com", "age": 31 }
+
+### Delete user
+DELETE {{host}}/users/2
+Authorization: Bearer {{token}}
